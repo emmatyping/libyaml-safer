@@ -20,6 +20,7 @@ criterion = "0.5.1"
 # The fallback level, so tests can check the scans without SIMD.
 fearless_simd = { version = "1.2", features = ["force_support_fallback"] }
 pretty_assertions = "1.0"
+proptest = { version = "1", default-features = false, features = ["std"] }
 unsafe-libyaml = "0.2.10"
 unsafe-libyaml-test-suite = { path = "tests/data" }
 

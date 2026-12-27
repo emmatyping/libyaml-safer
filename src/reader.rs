@@ -146,12 +146,13 @@ fn read_utf16_buffered<const BIG_ENDIAN: bool>(
         }
     });
 
+    // In bytes, like `offset`.
     let mut used = 0;
     for ch in core::char::decode_utf16(chunks) {
         match ch {
             Ok(ch) => {
                 push_char(out, ch, *offset)?;
-                let n = ch.len_utf16();
+                let n = ch.len_utf16() * 2;
                 *offset += n;
                 used += n;
             }
@@ -169,10 +170,9 @@ fn read_utf16_buffered<const BIG_ENDIAN: bool>(
 
     if used != 0 {
         reader.consume(used);
-        *offset += used;
         Ok(true)
     } else {
-        debug_assert!(!available.is_empty() && available.len() < 2);
+        // The buffer starts with half a code unit or an unpaired surrogate.
         read_utf16_char_unbuffered::<BIG_ENDIAN>(reader, out, offset)?;
         Ok(true)
     }

@@ -2124,3 +2124,19 @@ fn push_uri_octets(string: &mut String, octets: &[u8]) -> bool {
     }
     false
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn recycle_keeps_a_few_strings_with_capacity() {
+        let mut scanner = Scanner::<&[u8]>::new();
+        scanner.recycle(String::new());
+        assert!(scanner.scratch.spare.is_empty());
+        for _ in 0..=MAX_SPARE_STRINGS {
+            scanner.recycle(String::from("a"));
+        }
+        assert_eq!(scanner.scratch.spare.len(), MAX_SPARE_STRINGS);
+    }
+}
