@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directories:
+      - "/"
+      - "/fuzz"
+      - "/tests/data"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+  # Also keeps .github/workflows/actions.lock in sync with workflow `uses:` bumps.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

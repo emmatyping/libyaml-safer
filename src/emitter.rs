@@ -1025,11 +1025,7 @@ impl<'w> Emitter<'w> {
             _ => return false,
         }
 
-        if length > 128 {
-            return false;
-        }
-
-        true
+        length <= 128
     }
 
     fn select_scalar_style(

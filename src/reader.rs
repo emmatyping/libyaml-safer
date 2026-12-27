@@ -134,15 +134,11 @@ fn read_utf16_buffered<const BIG_ENDIAN: bool>(
         }
     };
 
-    let chunks = available.chunks_exact(2).map(|chunk| {
-        let (a, b) = match chunk {
-            [a, b] => (a, b),
-            _ => unreachable!(),
-        };
+    let chunks = available.as_chunks().0.iter().map(|&chunk| {
         if BIG_ENDIAN {
-            u16::from_be_bytes([*a, *b])
+            u16::from_be_bytes(chunk)
         } else {
-            u16::from_le_bytes([*a, *b])
+            u16::from_le_bytes(chunk)
         }
     });
 
