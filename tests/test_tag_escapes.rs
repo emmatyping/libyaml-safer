@@ -1,6 +1,6 @@
 use std::io::Cursor;
 
-use libyaml_safer::{EventData, INVALID_UTF8_ESCAPE, Parser};
+use libyaml_safer::{EventData, Parser, INVALID_UTF8_ESCAPE};
 
 /// The tag of the first node in `yaml`.
 fn first_tag(yaml: &str) -> Option<String> {
