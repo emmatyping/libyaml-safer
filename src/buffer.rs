@@ -295,7 +295,7 @@ mod tests {
     fn run_words_never_ends_in_blanks() {
         let words = |text: &str, max: usize| {
             let mut buffer = buffer(text);
-            let run = buffer.run_words(max, usize::MAX, |ch| ch.is_alphanumeric(), |ch| ch != '#');
+            let run = buffer.run_words(max, usize::MAX, char::is_alphanumeric, |ch| ch != '#');
             let mut taken = String::new();
             buffer.take_run(run, &mut taken);
             taken
@@ -310,9 +310,9 @@ mod tests {
     #[test]
     fn run_words_limits_where_words_start() {
         let buffer = buffer("ab cd ef");
-        let run = buffer.run_words(usize::MAX, 3, |ch| ch.is_alphabetic(), |_| true);
+        let run = buffer.run_words(usize::MAX, 3, char::is_alphabetic, |_| true);
         assert_eq!(run.chars, 5);
-        let run = buffer.run_words(usize::MAX, 2, |ch| ch.is_alphabetic(), |_| true);
+        let run = buffer.run_words(usize::MAX, 2, char::is_alphabetic, |_| true);
         assert_eq!(run.chars, 2);
     }
 

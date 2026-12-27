@@ -114,7 +114,7 @@ impl<R> Scanner<R> {
 
     /// Set the source encoding.
     pub fn set_encoding(&mut self, encoding: Encoding) {
-        assert!(self.encoding == Encoding::Any);
+        assert_eq!(self.encoding, Encoding::Any);
         self.encoding = encoding;
     }
 
@@ -1239,14 +1239,12 @@ impl<R: BufRead> Scanner<R> {
         }
 
         self.cache(1)?;
-        if !IS_BLANKZ!(self.buffer) {
-            if self.flow_level == 0 || !CHECK!(self.buffer, ',') {
-                return self.set_scanner_error(
-                    "while scanning a tag",
-                    start_mark,
-                    "did not find expected whitespace or line break",
-                );
-            }
+        if !IS_BLANKZ!(self.buffer) && (self.flow_level == 0 || !CHECK!(self.buffer, ',')) {
+            return self.set_scanner_error(
+                "while scanning a tag",
+                start_mark,
+                "did not find expected whitespace or line break",
+            );
         }
 
         let end_mark: Mark = self.mark;
@@ -2133,7 +2131,7 @@ mod tests {
     fn recycle_keeps_a_few_strings_with_capacity() {
         let mut scanner = Scanner::<&[u8]>::new();
         scanner.recycle(String::new());
-        assert!(scanner.scratch.spare.is_empty());
+        assert_eq!(scanner.scratch.spare.len(), 0);
         for _ in 0..=MAX_SPARE_STRINGS {
             scanner.recycle(String::from("a"));
         }
